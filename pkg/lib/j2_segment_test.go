@@ -114,6 +114,7 @@ func (t *SegmentTest) TestJ2SegmentWithSocialSecurityNumber(c *check.C) {
 	segment.DateBirth = utils.Time{}
 	err = segment.Validate()
 	c.Assert(err, check.Not(check.IsNil))
+	c.Assert(err.Error(), check.DeepEquals, "social security number in j2 segment has an invalid value")
 }
 
 func (t *SegmentTest) TestJ2SegmentWithDateBirth(c *check.C) {
@@ -128,4 +129,5 @@ func (t *SegmentTest) TestJ2SegmentWithDateBirth(c *check.C) {
 	segment.SocialSecurityNumber = 0
 	err = segment.Validate()
 	c.Assert(err, check.Not(check.IsNil))
+	c.Assert(segment.ValidateDateBirth().Error(), check.DeepEquals, "date birth in j2 segment has an invalid value")
 }

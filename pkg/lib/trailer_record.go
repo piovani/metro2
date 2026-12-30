@@ -345,5 +345,5 @@ func (r *PackedTrailerRecord) GetSegments(string) []Segment {
 
 // AddApplicableSegment will add new applicable segment into record
 func (r *PackedTrailerRecord) AddApplicableSegment(s Segment) error {
-	return utils.NewErrApplicableSegment("packed header record", s.Name())
+	return utils.NewErrApplicableSegment("packed trailer record", s.Name())
 }

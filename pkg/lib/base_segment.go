@@ -1439,7 +1439,7 @@ func (r *PackedBaseSegment) ValidateSocialSecurityNumber() error {
 		if r.ECOACode == "2" || r.ECOACode == "5" {
 			return nil
 		}
-		return utils.NewErrInvalidValueOfField("social security number", "base segment")
+		return utils.NewErrInvalidValueOfField("social security number", "packed base segment")
 	}
 	return nil
 }
@@ -1451,7 +1451,7 @@ func (r *PackedBaseSegment) ValidateDateBirth() error {
 		if r.ECOACode == "2" || r.ECOACode == "5" {
 			return nil
 		}
-		return utils.NewErrInvalidValueOfField("date birth", "base segment")
+		return utils.NewErrInvalidValueOfField("date birth", "packed base segment")
 	}
 	return nil
 }

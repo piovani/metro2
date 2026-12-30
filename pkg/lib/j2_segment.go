@@ -256,7 +256,7 @@ func (r *J2Segment) ValidateSocialSecurityNumber() error {
 		if strings.ToUpper(r.ECOACode) == "W" {
 			return nil
 		}
-		return utils.NewErrInvalidValueOfField("social security number", "base segment")
+		return utils.NewErrInvalidValueOfField("social security number", "j2 segment")
 	}
 	return nil
 }
@@ -268,7 +268,7 @@ func (r *J2Segment) ValidateDateBirth() error {
 		if strings.ToUpper(r.ECOACode) == "W" {
 			return nil
 		}
-		return utils.NewErrInvalidValueOfField("date birth", "base segment")
+		return utils.NewErrInvalidValueOfField("date birth", "j2 segment")
 	}
 	return nil
 }

@@ -176,7 +176,7 @@ func (s *J1Segment) ValidateTelephoneNumber() error {
 // validation of social security number
 func (r *J1Segment) ValidateSocialSecurityNumber() error {
 	if r.SocialSecurityNumber == 0 && r.DateBirth.IsZero() {
-		return utils.NewErrInvalidValueOfField("social security number", "base segment")
+		return utils.NewErrInvalidValueOfField("social security number", "j1 segment")
 	}
 	return nil
 }
@@ -184,7 +184,7 @@ func (r *J1Segment) ValidateSocialSecurityNumber() error {
 // validation of date of birth
 func (r *J1Segment) ValidateDateBirth() error {
 	if r.SocialSecurityNumber == 0 && r.DateBirth.IsZero() {
-		return utils.NewErrInvalidValueOfField("date birth", "base segment")
+		return utils.NewErrInvalidValueOfField("date birth", "j1 segment")
 	}
 	return nil
 }

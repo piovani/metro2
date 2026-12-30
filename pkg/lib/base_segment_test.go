@@ -471,6 +471,7 @@ func (t *SegmentTest) TestPackedBaseSegmentWithSocialSecurityNumber(c *check.C) 
 	segment.DateBirth = utils.Time{}
 	err = segment.Validate()
 	c.Assert(err, check.Not(check.IsNil))
+	c.Assert(err.Error(), check.DeepEquals, "social security number in packed base segment has an invalid value")
 }
 
 func (t *SegmentTest) TestPackedBaseSegmentWithDateBirth(c *check.C) {
@@ -485,6 +486,7 @@ func (t *SegmentTest) TestPackedBaseSegmentWithDateBirth(c *check.C) {
 	segment.SocialSecurityNumber = 0
 	err = segment.Validate()
 	c.Assert(err, check.Not(check.IsNil))
+	c.Assert(segment.ValidateDateBirth().Error(), check.DeepEquals, "date birth in packed base segment has an invalid value")
 }
 
 func (t *SegmentTest) TestBaseSegmentWithInvalidSpecialComment(c *check.C) {

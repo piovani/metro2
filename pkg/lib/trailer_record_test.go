@@ -55,7 +55,9 @@ func (t *SegmentTest) TestPackedTrailerRecord(c *check.C) {
 	c.Assert(segment.BlockSize(), check.Equals, PackedRecordLength)
 	c.Assert(segment.GetSegments(K1SegmentName), check.IsNil)
 	_sub := NewJ1Segment()
-	c.Assert(segment.AddApplicableSegment(_sub), check.NotNil)
+	err = segment.AddApplicableSegment(_sub)
+	c.Assert(err, check.NotNil)
+	c.Assert(err.Error(), check.DeepEquals, "packed trailer record has not applicable segment (j1)")
 }
 
 func (t *SegmentTest) TestPackedTrailerRecordWithInvalidData(c *check.C) {
