@@ -182,6 +182,9 @@ func (t *SegmentTest) TestPackedBaseSegment(c *check.C) {
 	c.Assert(ok, check.Equals, true)
 	c.Assert(record, check.NotNil)
 
+	record.PaymentHistoryProfile = "ZZZZZZZZZZZZZZZZZZZZZZZZ"
+	c.Assert(record.ValidatePaymentHistoryProfile(), check.IsNil)
+
 	record.CurrentBalance = 0
 
 	err = record.Validate()
